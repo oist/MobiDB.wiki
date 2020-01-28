@@ -4,7 +4,7 @@ _Filter_ _button_ が _on_ (青色)のとき，_Filter_ _Scene_ に，_Keyword_ 
 ２つの _button_ は同時に実行することはできない．  
 
 _tab_ を押すと次の _text_ _field_に移動する．  
- _Enter_ または，_Search_ _with_ _this_ _conditions_ _button_ を押すとイベントが発生．
+ _Enter_ または，_Search_ _with_ _this_ _conditions_ を押すとイベントが発生．
 パラメータを取得し，_Loading_ sceneに遷移する． 
 
 ## _Filter_ _Scene_
