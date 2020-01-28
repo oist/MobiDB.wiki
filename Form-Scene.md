@@ -9,7 +9,7 @@ _tab_ を押すと次の _text_ _field_に移動する．
 
 ## _Filter_ _Scene_
 　_Filter_ _Scene_　では，３つのパラメータ（_Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_）を取得し，該当データを探索する．  
-_Threshold_ _value_は1以下で入力する必要があり，1以上を入力した場合，エラーメッセージがでるようになっている．  
+_Threshold_ _value_は1以下で入力する必要があり，1以上を入力した場合，エラーメッセージがでる．  
 ![form_scene](https://user-images.githubusercontent.com/41495738/73254014-f4a35700-4200-11ea-9203-3d204c5b78d7.PNG)
 
 ### 注意
@@ -21,8 +21,10 @@ _Keyword_ _Scene_ では，１つのパラメータ(キーワード)を取得し
 ![keyword_scene](https://user-images.githubusercontent.com/41495738/73257216-aee98d00-4206-11ea-823f-c511582a1eb8.PNG)
 
   
-### 実行結果の例
-keyword: integrin
+### 実行例と結果
+keyword: integrin  
+![keyword_result](https://user-images.githubusercontent.com/41495738/73257584-5ff02780-4207-11ea-881d-43ee9e22c864.PNG)
+
 
 ### 注意
 パラメータは_default_ “　”(何もなし)としている．  
