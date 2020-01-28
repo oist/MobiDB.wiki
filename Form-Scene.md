@@ -1,9 +1,11 @@
-# Abstract
+# _Abstract_
 　検索する情報を入力する画面．  
 _Filter_ _button_ が _ON_ (青色)のとき，_Filter_ _Scene_ に，_Keyword_ _button_ が _ON_ のとき，_Keyword_ _Scene_ に遷移する．  
 
 ２つの _button_ は同時に実行することはできない．  
 _Search_ _with_ _this_ _conditions_ _button_ を押すとイベントが発生し，_loading_ sceneに遷移する． 
 
-## Filter Scene
-　_Filter_ _Scene_　では，３つのパラメータ（_Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_）を取得し，該当データを探索する．
+## _Filter_ _Scene_
+　_Filter_ _Scene_　では，３つのパラメータ（_Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_）を取得し，該当データを探索する．  
+_Threshold_ _value_は1以下で入力する必要があり，1以上を入力した場合，エラーメッセージがでるようになっている．　　
+3つのパラメータはそれぞれ_default_ 0としている．そのため，未入力で検索した場合，score値をもつすべてのProteinが該当し，出力に遅延が発生するので注意が必要である．
