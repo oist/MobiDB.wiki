@@ -8,8 +8,10 @@ _Search_ _with_ _this_ _conditions_ _button_ を押すとイベントが発生�
 ## _Filter_ _Scene_
 　_Filter_ _Scene_　では，３つのパラメータ（_Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_）を取得し，該当データを探索する．  
 _Threshold_ _value_は1以下で入力する必要があり，1以上を入力した場合，エラーメッセージがでるようになっている．  
- ![ Form Scene ]( C:\Users\Akihiro Kusumi\Desktop\kivy\MobiDB_wiki\form_scene.PNG )
+![form_scene](https://user-images.githubusercontent.com/41495738/73254014-f4a35700-4200-11ea-9203-3d204c5b78d7.PNG)
 
 ### 注意
 3つのパラメータはそれぞれ_default_ 0としている．  
 そのため，未入力で検索した場合，score値をもつすべてのProteinが該当し，出力に遅延が発生する．
+
+## _Keyword_ _Scene_
