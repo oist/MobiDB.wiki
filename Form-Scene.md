@@ -1,5 +1,5 @@
 # _Abstract_
-　検索する情報を入力する画面．  
+パラメータを入力する画面．  
 _Filter_ _button_ が _on_ (青色)のとき，[ _Filter_ _Scene_ ](#Filter-Scene) に，_Keyword_ _button_ が _on_ のとき，[ _Keyword_ _Scene_ ](#Keyword-Scene)  に遷移する．  
 ２つの _button_ は同時に実行することはできない．  
 
@@ -8,12 +8,17 @@ _tab_ キー を押すと次の _text_ _field_ に移動する．
 パラメータを取得し，[ _Loading_ _Scene_ ](loading-scene)に遷移する． 
 
 ## _Filter_ _Scene_
-　_Filter_ _Scene_　では，３つのパラメータ（_Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_）を取得．  
+　_Filter_ _Scene_　では，３つのパラメータ（ _Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_ ）を取得．  
 パラメータを検索条件とし，条件に当てはまるデータを探索する．  
+
+* _Threshold value_ : 各 _protein_がもつ _Score_ が高いかどうかを判断するための閾値．
+* _Threshold_ _length_ :　_Threshold value_ 以上の _Score_ が何個連続で続けばよいかを決める．
+* _Fill_ _gap_ : _Threshold value_　以下を何回許容するかを決める
+
 検索の条件は  
-・ _Threshold_ _value_  0 < x < 1  
-・ _Threshold_ _length_ 0 < x < _score_ の個数  
-・ _Fill_ _gap_         0 < x < _score_ の個数  
+* _Threshold_ _value_  0 < x < 1  
+* _Threshold_ _length_ 0 < x < _score_ の個数  
+* _Fill_ _gap_         0 < x < _score_ の個数  
 で入力する必要があり，範囲外を入力するとエラーメッセージがでる．  
 ![form_scene](https://user-images.githubusercontent.com/41495738/73254014-f4a35700-4200-11ea-9203-3d204c5b78d7.PNG)
 
