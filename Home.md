@@ -1,14 +1,21 @@
 # 背景
-_MobiDB_（ http://mobidb.bio.unipd.it/dataset ）の _DataBase_ にある _Homo_ _sapiens_ ( _Human_ )の情報を手軽に見たいとの要望があった．
+_MobiDB_（ http://mobidb.bio.unipd.it/dataset ）の _DataBase_ にある _Homo_ _sapiens_ ( _Human_ )の情報を手軽に見たいとの要望から開発がスタートした．
  _Homo_ _sapiens_ ( _Human_ )のデータの中には _ACC_ （ _Accesstion_ _Number_ ）があるが、_Protein_ 名が無いため，目的のデータが探しづらいという問題があった．
 
 # 目的
-そこで本プログラムでは， _Homo_ _sapiens_ ( _Human_ )のjsonファイルからキーワード検索とFilter検索ができるapplicationを目指す．
-検索結果はプロットと詳細な情報を
+本プログラムでは， _Homo_ _sapiens_ ( _Human_ )の _json_ ファイルから _Keyword_ 検索と _Filter_ 検索ができる _application_ を目指す．
 
-## キーワード検索
-protein名もしくはその一部をキーワードとして検索する
+# 事前準備
+_Acc_ を参考に _UniProt_ から _Protein_ 名を取得， _Homo_ _sapiens_ ( _Human_ )の _json_ にダンプして追加して新しくjsonファイルを作り直した．
+今回は，KivyMDとPythonを用いて開発を行う．
 
-## Filter検索
-Score値_Homo_ _sapiens_ ( _Human_ )に
-_protein_ 名を追加した新たな _json_ ファイルの作成
+# 機能
+**入力画面**
+* _Keyword_ 検索  
+* _Filter_ 検索
+
+**出力画面**
+* プロット
+* _ACC_ をもとにした _Uniprot_ へのアクセス
+
+
