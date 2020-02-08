@@ -10,11 +10,11 @@ _Acc_ を参考に _UniProt_ から _Protein_ 名を取得， _Homo_ _sapiens_ (
 今回は，KivyMDとPythonを用いて開発を行う．
 
 # 機能
-**入力画面**
+**_Form_ _Scene_**
 * _Keyword_ 検索  
 * _Filter_ 検索
 
-**出力画面**
+**_Form_ _Scene_**
 * プロット
 * _ACC_ をもとにした _Uniprot_ へのアクセス
 
