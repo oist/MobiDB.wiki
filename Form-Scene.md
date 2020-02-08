@@ -12,17 +12,17 @@ _tab_ キー を押すと次の _text_ _field_ に移動する．
 パラメータを検索条件とし，条件に当てはまるデータを探索する．  
 検索の条件は  
 ・ _Threshold_ _value_  0 < x < 1  
-・ _Threshold_ _length_ 0 < x < scoreの個数  
-・ _Fill_ _gap_         0 < x < scoreの個数  
+・ _Threshold_ _length_ 0 < x < _score_ の個数  
+・ _Fill_ _gap_         0 < x < _score_ の個数  
 で入力する必要があり，範囲外を入力するとエラーメッセージがでる．  
 ![form_scene](https://user-images.githubusercontent.com/41495738/73254014-f4a35700-4200-11ea-9203-3d204c5b78d7.PNG)
 
 ### 注意
 3つのパラメータはそれぞれ _default_ 0としている．  
-そのため，未入力で検索した場合，score値をもつすべてのProteinが該当し，出力に遅延が発生する．
+そのため，未入力で検索した場合， _score_ 値をもつすべての _Protein_ が該当し，出力に遅延が発生する．
 
 ## _Keyword_ _Scene_
-_Keyword_ _Scene_ では，１つのパラメータ(キーワード)を取得．  
+_Keyword_ _Scene_ では，１つのパラメータ( _Keyword_ )を取得．  
 パラメータを検索条件とし，条件に当てはまるデータを探索する．  
 ![keyword_scene](https://user-images.githubusercontent.com/41495738/73257216-aee98d00-4206-11ea-823f-c511582a1eb8.PNG)
 
