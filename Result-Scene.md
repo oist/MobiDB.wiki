@@ -1,5 +1,5 @@
 # Abstract
-_Result_ _Scene_ では，探索によって得られた結果を _ABC_ 順に表示している．
+_Result_ _Scene_ では，探索によって得られた結果を _ABC_ 順に表示している．  
 緑のボタンは[ _Form_ _Scene_](form-scene)に戻る機能をもつ．
 
 ![keyword_result](https://user-images.githubusercontent.com/41495738/73260088-86649180-420c-11ea-86ec-b5332480637f.PNG)
