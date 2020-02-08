@@ -12,13 +12,11 @@ _Plot_ _Score_ が実行されると，プロテインの情報が格納され�
 
 以下に実行結果を示す．
 
-![keyword_result_plot](https://user-images.githubusercontent.com/41495738/73259832-faeb0080-420b-11ea-9d8b-e1029e9197e2.PNG)
+![keyword_result_plot](https://user-images.githubusercontent.com/41495738/74078511-da724000-4a6e-11ea-8bdd-499a3aa5ce71.PNG)
 
 
 ## _Search_ _in_ _Uniplot_
+_Plot_ _Score_ が実行されると，_json_ ファイルからパラメータ（ _ACC_ ）を読み取り，Uniprotで登録されているACCで検索する．
 
+以下に実行結果を示す．
 ![keyword_result_uniplot](https://user-images.githubusercontent.com/41495738/73259830-fa526a00-420b-11ea-8272-b4be8fb237e9.PNG)
-
-
-
-これら一つ一つがボタンとなっており，
