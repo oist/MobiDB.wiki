@@ -1,11 +1,11 @@
 # _Abstract_
 　検索する情報を入力する画面．  
-_Filter_ _button_ が _on_ (青色)のとき，[ _Filter_ _Scene_ ](#Filter-Scene) に，_Keyword_ _button_ が _on_ のとき，_Keyword_ _Scene_ に遷移する．  
+_Filter_ _button_ が _on_ (青色)のとき，[ _Filter_ _Scene_ ](#Filter-Scene) に，_Keyword_ _button_ が _on_ のとき，[ _Keyword_ _Scene_ ](#Keyword-Scene)  に遷移する．  
 ２つの _button_ は同時に実行することはできない．  
 
 _tab_ キー を押すと次の _text_ _field_ に移動する．  
  _Enter_ キーまたは，_Search_ _with_ _this_ _conditions_ を押すとイベントが発生．
-パラメータを取得し，_Loading_ sceneに遷移する． 
+パラメータを取得し，[ _Loading_ _Scene_ ](loading-scene)に遷移する． 
 
 ## _Filter_ _Scene_
 　_Filter_ _Scene_　では，３つのパラメータ（_Threshold value_ ・ _Threshold_ _length_ ・ _Fill_ _gap_）を取得．  
