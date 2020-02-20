@@ -7,6 +7,11 @@ kivyアプリのEXE化の手順や注意事項などを以下にまとめる。
 * Python 3.7.5
 
 
+## 注意事項
+Pyinstallerは関連するファイルをすべて含めてEXE化するため、ファイルサイズが非常に大きくなる。  
+軽量化について検討が必要である。
+
+
 ## パッケージのinstall
 https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b を参考に，以下のパッケージをインストールした。  
 Pycharmからのパッケージのインストールは
@@ -43,10 +48,10 @@ File → Settings → Project: (Project name) → Project Inter Preter → +ボ�
 * その他pyファイルやjsonファイル
 
 以下にEXE化の手順を示す。(参考URL : https://qiita.com/kouki_tsuji/items/5848d82143fc135f1c62)
+distフォルダにexeが生成される
 
-
-## **1. PythonスクリプトをPyinstallerでEXE化**  
-Pyinstallerを普通に用いてEXE化します。
+### **1. PythonスクリプトをPyinstallerでEXE化**  
+Pyinstallerを用いてEXE化する。
 今回はAnaconda Promptで以下を実行。
 
 >> pyinstaller main.py --onefile
@@ -55,7 +60,82 @@ Pyinstallerを普通に用いてEXE化します。
 (依存ファイルが含まれていないため起動しません)
 使うのは、main.pyと同階層に生成される[EXE_NAME].specファイル。
 
-## **2. SPECファイルに依存ファイルを記述**  
+
+### **2. SPECファイルに依存ファイルを記述**  
 生成されたSpecファイルに追記を行う。
+ 
+1. 公式から依存ファイルのインポート、カレントディレクトリの取得、kivyMDからhooks_pathをインポートする。  
+KivyMDはhookされていないため、EXE化するときに認識されない。そのため、手動で設定する必要がある。
+(参考：https://stackoverflow.com/questions/43741763/import-error-using-kivymd-and-pyinstaller)
+ただし、kivyのみを使用する場合はhooks_pathは不要。
 
 
+2.mainのパスを設定する。
+
+3.kvファイルとgifファイルのパスを設定する
+
+4.pyinstallerが生成した実行ファイルでは、pipenv installでインストールしたモジュールが、exec関数が動かすコードに引き継がれない。  
+  exec関数が動かすコード用に、モジュールを.specファイルのhiddenimportsに指定しておく必要がある。  
+　https://qiita.com/kanedaq/items/e65507878c52ad67d002  
+
+5.kivyMDのhookが記述されたファイルのパスを設定する
+
+6.コンソール表示をFalseにする。
+
+7.公式から依存ファイルのインポート
+
+8.生成後のアプリ名を変更
+
+8.生成後のアイコンを変更
+```
+# -*- mode: python ; coding: utf-8 -*-
+# 追記1, 3-7行目
+import sys
+import os
+from kivy_deps import sdl2, glew
+from kivymd import hooks_path as kivymd_hooks_path
+path = os.path.abspath(".")
+block_cipher = None
+
+a = Analysis(['main.py'],
+             pathex=[path], # 追記2
+             binaries=[],
+             datas=[('C:\\Users\\Akihiro Kusumi\\PycharmProjects\\mobiDB\\theme.kv', '.'), ('loading_bouningen.gif', '.')], # 追記3
+             hiddenimports=['pkg_resources.py2_warn'], # 追記4
+             hookspath=[kivymd_hooks_path], # 追記5
+             runtime_hooks=[],
+             excludes=[],
+             win_no_prefer_redirects=False,
+             win_private_assemblies=False,
+             cipher=block_cipher,
+             noarchive=False) # 追記6
+pyz = PYZ(a.pure, a.zipped_data,
+             cipher=block_cipher)
+exe = EXE(pyz,
+          a.scripts,
+          a.binaries,
+          a.zipfiles,
+          a.datas,
+          *[Tree(p) for p in (sdl2.dep_bins + glew.dep_bins)], # 追記7
+          name='WhiteWhale', # 追記8
+          debug=False,
+          bootloader_ignore_signals=False,
+          strip=False,
+          upx=True,
+          upx_exclude=[],
+          runtime_tmpdir=None,
+          console=False,
+          icon='white.ico') # 追記9
+coll = COLLECT(exe, Tree('.'),  # 追記10 以下行すべて
+               a.binaries,
+               a.zipfiles,
+               a.datas,
+               *[Tree(p) for p in (sdl2.dep_bins + glew.dep_bins)],
+               strip=False,
+               upx=True,
+               name='WhiteWhale')
+```
+
+### **3.  SPECファイルを使ってPyinstallerでEXE化**  
+SPECファイルを指定して、EXE化しなおします。  
+pyinstaller [EXE_NAME].spec
