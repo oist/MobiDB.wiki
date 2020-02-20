@@ -43,9 +43,11 @@ File → Settings → Project: (Project name) → Project Inter Preter → +ボ�
 ## 追加するファイル
 mainファイルと同じ階層に、
 * hook-kivymd （kivyMDをexe化するときにフックさせるため）
-* Roboto-Regular （使用するフォント, kivyMD→fontsにある）
+* Roboto-Regular （使用するフォント, kivyMD→fontsにある）  
+
 を追加する。  
 hook-kivymdは以下のように記述する。  
+
 ```
 # file goes to pyinstaller/hooks
 # will be recognized by pyinstaller, no need for hidden modules
