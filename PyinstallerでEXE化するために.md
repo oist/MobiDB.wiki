@@ -13,7 +13,7 @@ Pyinstallerは関連するファイルをすべて含めてEXE化するため、
 
 
 ## パッケージのinstall
-https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b を参考に，以下のパッケージをインストールした。  
+以下のパッケージをインストールした。(参考：https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b)
 Pycharmからのパッケージのインストールは
 
 File → Settings → Project: (Project name) → Project Inter Preter → +ボタン
@@ -63,30 +63,31 @@ Pyinstallerを用いてEXE化する。
 
 ### **2. SPECファイルに依存ファイルを記述**  
 生成されたSpecファイルに追記を行う。
+  
+  
  
 1. 公式から依存ファイルのインポート、カレントディレクトリの取得、kivyMDからhooks_pathをインポートする。  
-KivyMDはhookされていないため、EXE化するときに認識されない。そのため、手動で設定する必要がある。
-(参考：https://stackoverflow.com/questions/43741763/import-error-using-kivymd-and-pyinstaller)
+KivyMDはhookされていないため、EXE化するときに認識されない。そのため、手動で設定する必要がある。  
+(参考：https://stackoverflow.com/questions/43741763/import-error-using-kivymd-and-pyinstaller)  
 ただし、kivyのみを使用する場合はhooks_pathは不要。
 
+2. mainのパスを設定する。
 
-2.mainのパスを設定する。
+3. kvファイルとgifファイルのパスを設定する
 
-3.kvファイルとgifファイルのパスを設定する
+4. モジュールを.specファイルのhiddenimportsに指定。  
+   pyinstallerが生成した実行ファイルでは、pipenv installでinstallしたモジュールが、exec関数が動かすコードに引き継がれない。  
+　(参考：https://qiita.com/kanedaq/items/e65507878c52ad67d002)
 
-4.pyinstallerが生成した実行ファイルでは、pipenv installでインストールしたモジュールが、exec関数が動かすコードに引き継がれない。  
-  exec関数が動かすコード用に、モジュールを.specファイルのhiddenimportsに指定しておく必要がある。  
-　https://qiita.com/kanedaq/items/e65507878c52ad67d002  
+5. kivyMDのhookが記述されたファイルのパスを設定する
 
-5.kivyMDのhookが記述されたファイルのパスを設定する
+6. コンソール表示をFalseにする。
 
-6.コンソール表示をFalseにする。
+7. 公式から依存ファイルのインポート
 
-7.公式から依存ファイルのインポート
+8. 生成後のアプリ名を変更
 
-8.生成後のアプリ名を変更
-
-8.生成後のアイコンを変更
+9. 生成後のアイコンを変更
 ```
 # -*- mode: python ; coding: utf-8 -*-
 # 追記1, 3-7行目
@@ -138,4 +139,4 @@ coll = COLLECT(exe, Tree('.'),  # 追記10 以下行すべて
 
 ### **3.  SPECファイルを使ってPyinstallerでEXE化**  
 SPECファイルを指定して、EXE化しなおします。  
-pyinstaller [EXE_NAME].spec
+>>pyinstaller [EXE_NAME].spec
