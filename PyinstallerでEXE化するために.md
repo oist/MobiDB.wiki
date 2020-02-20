@@ -1,6 +1,12 @@
 # kivyMDアプリをPyinstallerでEXE化する
 kivyアプリのEXE化の手順や注意事項などを以下にまとめる。
 
+
+## 注意事項
+Gitが含まれたフォルダでEXE化するとエラーが発生する。（原因は解決していない）
+EXE化したいファイルをPycharm Projectsに移動させて行った。
+
+
 ## exe化の準備  
 使用するソフトを示す。
 * Pycharm 2019.2.5(Community Edition) Runtime version １１．０．4＋10－b３０４.77 amd64
