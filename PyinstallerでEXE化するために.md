@@ -1,4 +1,4 @@
-# kivyアプリをPyinstallerでEXE化する
+# kivyMDアプリをPyinstallerでEXE化する
 kivyアプリのEXE化の手順や注意事項などを以下にまとめる。
 
 ## exe化の準備  
@@ -46,9 +46,16 @@ File → Settings → Project: (Project name) → Project Inter Preter → +ボ�
 
 
 ## **1. PythonスクリプトをPyinstallerでEXE化**  
+Pyinstallerを普通に用いてEXE化します。
+今回はAnaconda Promptで以下を実行。
 
+>> pyinstaller main.py --onefile
 
+ディレクトリdirが作られ、この中にEXEファイルが生成されるが、この段階ではまだ無視してよい。
+(依存ファイルが含まれていないため起動しません)
+使うのは、main.pyと同階層に生成される[EXE_NAME].specファイル。
 
-
+## **2. SPECファイルに依存ファイルを記述**  
+生成されたSpecファイルに追記を行う。
 
 
