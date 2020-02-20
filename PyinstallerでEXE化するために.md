@@ -109,7 +109,7 @@ KivyMDはhookされていないため、EXE化するときに認識されない�
 8. 生成後のアプリ名を変更
 
 9. 生成後のアイコンを変更
-11. numpyやPandasなど不要なファイルを含めないようにする設定。これがないとファイルサイズがめちゃくちゃ大きくなる。
+10. numpyやPandasなど不要なファイルを含めないようにする設定。これがないとファイルサイズがめちゃくちゃ大きくなる。
 ```
 # -*- mode: python ; coding: utf-8 -*-
 # 追記1, 3-7行目
@@ -134,7 +134,7 @@ a = Analysis(['main.py'],
              noarchive=False) # 追記6
 pyz = PYZ(a.pure, a.zipped_data,
              cipher=block_cipher)
-# 追記11---------------------------ここから
+# 追記10---------------------------ここから
 Key = ['mkl']
 
 def remove_from_list(input, keys):
@@ -168,7 +168,7 @@ exe = EXE(pyz,
           runtime_tmpdir=None,
           console=False,
           icon='white.ico') # 追記9
-coll = COLLECT(exe, Tree('.'),  # 追記10 以下行すべて
+coll = COLLECT(exe, Tree('.'),  # 追記11 以下行すべて
                a.binaries,
                a.zipfiles,
                a.datas,
