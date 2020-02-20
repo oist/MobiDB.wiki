@@ -7,7 +7,8 @@ kivyアプリのEXE化の手順や注意事項などを以下にまとめる。
 * Python 3.7.5
 
 ## パッケージのinstall
-以下のパッケージをインストールした。(参考：https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b)
+以下のパッケージをインストールした。  
+(参考：https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b)  
 Pycharmからのパッケージのインストールは
 
 File → Settings → Project: (Project name) → Project Inter Preter → +ボタン
@@ -38,7 +39,7 @@ mainファイルと同じ階層に、
 * hook-kivymd （kivyMDをexe化するときにフックさせるため）
 * Roboto-Regular （使用するフォント, kivyMD→fontsにある）
 を追加する。  
-hook-kivymdは以下のように記述する。
+hook-kivymdは以下のように記述する。  
 ```
 # file goes to pyinstaller/hooks
 # will be recognized by pyinstaller, no need for hidden modules
@@ -67,8 +68,8 @@ datas = collect_data_files('kivymd')
 * loading_bouningen.gif（Loading中に流すgif）
 * その他pyファイルやjsonファイル
 
-以下にEXE化の手順を示す。(参考URL : https://qiita.com/kouki_tsuji/items/5848d82143fc135f1c62)
-distフォルダにexeが生成される
+以下にEXE化の手順を示す。  
+(参考URL : https://qiita.com/kouki_tsuji/items/5848d82143fc135f1c62)  
 
 ### **1. PythonスクリプトをPyinstallerでEXE化**  
 Pyinstallerを用いてEXE化する。
