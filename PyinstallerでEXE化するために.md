@@ -6,12 +6,6 @@ kivyアプリのEXE化の手順や注意事項などを以下にまとめる。
 * Pycharm 2019.2.5(Community Edition) Runtime version １１．０．4＋10－b３０４.77 amd64
 * Python 3.7.5
 
-
-## 注意事項
-Pyinstallerは関連するファイルをすべて含めてEXE化するため、ファイルサイズが非常に大きくなる。  
-軽量化について検討が必要である。
-
-
 ## パッケージのinstall
 以下のパッケージをインストールした。(参考：https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b)
 Pycharmからのパッケージのインストールは
@@ -88,6 +82,7 @@ KivyMDはhookされていないため、EXE化するときに認識されない�
 8. 生成後のアプリ名を変更
 
 9. 生成後のアイコンを変更
+11. numpyやPandasなど不要なファイルを含めないようにする設定。これがないとファイルサイズがめちゃくちゃ大きくなる。
 ```
 # -*- mode: python ; coding: utf-8 -*-
 # 追記1, 3-7行目
@@ -101,7 +96,7 @@ block_cipher = None
 a = Analysis(['main.py'],
              pathex=[path], # 追記2
              binaries=[],
-             datas=[('C:\\Users\\Akihiro Kusumi\\PycharmProjects\\mobiDB\\theme.kv', '.'), ('loading_bouningen.gif', '.')], # 追記3
+             datas=[('theme.kv', 'path'), ('loading_bouningen.gif', 'path')], # 追記3
              hiddenimports=['pkg_resources.py2_warn'], # 追記4
              hookspath=[kivymd_hooks_path], # 追記5
              runtime_hooks=[],
@@ -112,6 +107,25 @@ a = Analysis(['main.py'],
              noarchive=False) # 追記6
 pyz = PYZ(a.pure, a.zipped_data,
              cipher=block_cipher)
+# 追記11---------------------------ここから
+Key = ['mkl']
+
+def remove_from_list(input, keys):
+    outlist = []
+    for item in input:
+        name, _, _ = item
+        flag = 0
+        for key_word in keys:
+            if name.find(key_word) > -1:
+                flag = 1
+        if flag != 1:
+            outlist.append(item)
+    return outlist
+
+a.binaries = remove_from_list(a.binaries, Key)
+
+# ---------------------------ここまで
+
 exe = EXE(pyz,
           a.scripts,
           a.binaries,
@@ -135,6 +149,7 @@ coll = COLLECT(exe, Tree('.'),  # 追記10 以下行すべて
                strip=False,
                upx=True,
                name='WhiteWhale')
+
 ```
 
 ### **3.  SPECファイルを使ってPyinstallerでEXE化**  
