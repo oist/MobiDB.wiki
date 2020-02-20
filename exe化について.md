@@ -6,13 +6,16 @@ kivyアプリのEXE化の手順や注意事項などを以下にまとめる。
 * Pycharm 2019.2.5(Community Edition) Runtime version １１．０．4＋10－b３０４.77 amd64
 * Python 3.7.5
 
+
 ## パッケージのinstall
-https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b を参考に，以下のパッケージをインストールした。
+https://qiita.com/sakura-crowd/items/dfddf55723e41225ee6b を参考に，以下のパッケージをインストールした。  
 Pycharmからのパッケージのインストールは
 
 File → Settings → Project: (Project name) → Project Inter Preter → +ボタン
 
 で行える。  
+![exe1](https://user-images.githubusercontent.com/41495738/74897585-ebaa3d80-53da-11ea-9c84-8753614c677b.PNG)
+
 通常のものと-devがついたものをインストールしたのはどっちかわからなかったため。
 必要ないならどちらか片方でよい。
 
@@ -32,6 +35,20 @@ File → Settings → Project: (Project name) → Project Inter Preter → +ボ�
 * kivymd	0.103.0	0.103.0
 
 
+## EXE化
+アプリは以下のファイルで構成されている。
+* main.py（アプリの動作を定義するPythonスクリプト）
+* theme.kv(アプリのレイアウトを定義するKivy Languageファイル)
+* loading_bouningen.gif（Loading中に流すgif）
+* その他pyファイルやjsonファイル
 
-以下にEXE化の手順を示す。
-1. 
+以下にEXE化の手順を示す。(参考URL : https://qiita.com/kouki_tsuji/items/5848d82143fc135f1c62)
+
+
+## **1. PythonスクリプトをPyinstallerでEXE化**  
+
+
+
+
+
+
