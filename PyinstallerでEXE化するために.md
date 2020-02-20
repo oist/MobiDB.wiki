@@ -33,6 +33,32 @@ File → Settings → Project: (Project name) → Project Inter Preter → +ボ�
 * kivy-deps.sdl2-dev	0.2.0	0.2.0
 * kivymd	0.103.0	0.103.0
 
+## 追加するファイル
+mainファイルと同じ階層に、
+* hook-kivymd （kivyMDをexe化するときにフックさせるため）
+* Roboto-Regular （使用するフォント, kivyMD→fontsにある）
+を追加する。
+hook-kivymdは以下のように記述する。
+```
+# file goes to pyinstaller/hooks
+# will be recognized by pyinstaller, no need for hidden modules
+
+from PyInstaller.utils.hooks import (
+    collect_data_files,
+    copy_metadata,
+    collect_submodules
+)
+
+datas = copy_metadata('kivymd')
+hiddenimports = collect_submodules('kivymd')
+
+datas = collect_data_files('kivymd')
+```
+
+
+
+
+
 
 ## EXE化
 アプリは以下のファイルで構成されている。
